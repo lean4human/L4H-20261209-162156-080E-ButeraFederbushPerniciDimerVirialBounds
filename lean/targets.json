@@ -9,5 +9,35 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-162156-080E-ButeraFederbushPerniciDimerVirialBounds",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite regular biconnected simple graph $G$, every $k\\in\\{2,3,4\\}$, and every integer $i$ with $0\\le i$ and $i+k\\le\\nu(G)$, does the following inequality hold?\n\n$$\\Delta^k \\ln\\!\\bigl(i!\\,N_G(i)\\bigr)\\le 0$$",
+          "title": "Butera–Federbush–Pernici’s dimer bounds through order four on regular biconnected graphs",
+          "value": "These finite-difference inequalities on matching counts are finite-graph analogues of virial-coefficient positivity for the monomer–dimer model on infinite regular lattices."
+        },
+        "zh": {
+          "statement": "对每个有限正则双连通简单图 $G$、每个 $k\\in\\{2,3,4\\}$ 及每个满足 $0\\le i$ 且 $i+k\\le\\nu(G)$ 的整数 $i$，下式是否都成立？\n\n$$\\Delta^k \\ln\\!\\bigl(i!\\,N_G(i)\\bigr)\\le 0$$",
+          "title": "Butera、Federbush 与 Pernici 的正则双连通图四阶以内二聚体界",
+          "value": "这些匹配计数的差分不等式，是无限正则晶格上单体–二聚体模型的维里系数正性在有限图上的对应形式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "P. Butera",
+          "P. Federbush",
+          "M. Pernici"
+        ],
+        "locator": "arXiv:1502.06734v2, p. 12, § IV.B, final paragraph. Eq. (1) and the index ranges are on p. 2, § I.",
+        "path": "README.md",
+        "prior_credit": "The case $k=2$ follows from the Heilmann–Lieb inequality, as the authors explain in § III. The cited TrureTuring result refutes the universal claim using a $6$-regular biconnected graph on $28$ vertices with $k=4$, $i=10$ and $\\nu(G)=14$.",
+        "revision": "a001c7c84edc409d03037a972d7cde564c1ce6bf",
+        "sha256": "4e70d2777d09fc9d3d9a9c7e9b72d549f9d7af8301f9b94a0be1d0c80ecf3a33"
+      },
+      "state": "preparing",
+      "target_digest": "ebdcef77a4a0c846d16d3316c7db41d50d189a1493fccc55ee26c037bab25693"
+    }
+  }
 }
