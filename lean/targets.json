@@ -24,6 +24,30 @@
           "value": "这些匹配计数的差分不等式，是无限正则晶格上单体–二聚体模型的维里系数正性在有限图上的对应形式。"
         }
       },
+      "review": {
+        "boundary_cases": "Start zero and end i + k = ν are included. Small matching number can make an order vacuous. The empty matching and subsets of a maximum matching keep every stencil argument positive.",
+        "correspondence": {
+          "conclusion": "For each admissible choice the k-fold forward difference of the natural log of the factorial times the current matching count is at most zero.",
+          "correspondence": "The manuscript and Target agree on the universal affirmative proposition, including the finite labeled representative, the common degree and all indices where a difference is defined.",
+          "definitions": "Matching counts enumerate finite sets of pairwise vertex-disjoint graph edges. The matching number is the greatest realized size. The difference has step one.",
+          "hypotheses": "The graph is finite, undirected, simple, regular and vertex-biconnected. The natural indices satisfy two through four for k and i + k ≤ ν(G).",
+          "reviewer": "site-review-fkRWJOoJ7RiqgeIKZdq0oCvn_2P5mw-yQnKcfq77RnI",
+          "scope": "The paper poses Eq. (1) through order four. The infinite lattice conjectures, the limiting proportions and Eq. (2) each have separate source coordinates.",
+          "source_statement": "The last paragraph of § IV.B asks whether Eq. (1) always holds through order four for regular biconnected graphs. Section I gives Eq. (1), its domains and the finite simple graph class."
+        },
+        "dependencies": "The frozen Target imports Mathlib and defines its own matching type. The separate citation proof uses the TrureTuring result at the stated full commit, with elaboration and proof validation assigned to CI.",
+        "domains": "Graphs are represented on Fin n. Orders, starts and matching counts are natural numbers. The logarithm and the signed difference are real-valued.",
+        "evidence": {
+          "audit_sha256": "9282056ca59511ed5741980b830e0e167fa1430bdb62731508c992ab1b678cfc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2012170cffcc57497cd0bd73c71b09ecf2f37b8947d7871ba00761ebb1ea21b3"
+        },
+        "nonvacuity": "The four-cycle admits order two at start zero. The registered finite graph has matching number fourteen and admits order four at start ten.",
+        "preparer": "site-publication-a001c7c84edc409d03037a972d7cde564c1ce6bf",
+        "reviewer": "site-review-fkRWJOoJ7RiqgeIKZdq0oCvn_2P5mw-yQnKcfq77RnI",
+        "source_sha256": "4e70d2777d09fc9d3d9a9c7e9b72d549f9d7af8301f9b94a0be1d0c80ecf3a33",
+        "target_digest": "ebdcef77a4a0c846d16d3316c7db41d50d189a1493fccc55ee26c037bab25693"
+      },
       "source": {
         "authors": [
           "P. Butera",
@@ -36,7 +60,7 @@
         "revision": "a001c7c84edc409d03037a972d7cde564c1ce6bf",
         "sha256": "4e70d2777d09fc9d3d9a9c7e9b72d549f9d7af8301f9b94a0be1d0c80ecf3a33"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ebdcef77a4a0c846d16d3316c7db41d50d189a1493fccc55ee26c037bab25693"
     }
   }

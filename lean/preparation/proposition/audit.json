@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty or otherwise tiny vertex set cannot support the two matching edges required by any admissible index pair.",
+      "clause": "finite-simple-graphs",
+      "conclusion": "The inequality is required for every eligible graph and every admissible pair of indices on that graph.",
+      "definitions": "Relabeling the vertices of a finite graph by Fin n preserves adjacency, all matchings, and the hypotheses.",
+      "dependencies": "Mathlib supplies SimpleGraph and Fin. Adjacency on each finite vertex set is classically decidable.",
+      "hypotheses": "The paper specifies the finite, simple graph class in § I and uses its regular biconnected members in § IV.B.",
+      "nonvacuity": "The four-cycle is a finite simple graph with matching number two and an admissible pair i = 0, k = 2.",
+      "quantifiers": "The universal binders run over every natural vertex count and every simple graph on that finite vertex set.",
+      "scope_and_credit": "The graph class comes from the three authors’ § I and § IV.B. The Fin n labels are a formal representation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degrees zero and one need no extra exclusion. The connected graphs of these degrees have matching number below two.",
+      "clause": "regularity",
+      "conclusion": "Once regularity and biconnectivity hold, every admissible order and starting index obey the proposed bound.",
+      "definitions": "IsRegularOfDegree d requires each graph degree to equal the same natural number d.",
+      "dependencies": "IsRegularOfDegree is supplied by Mathlib and uses the finite adjacency degree in the simple graph.",
+      "hypotheses": "Regularity is an antecedent of the universal claim, together with the independent biconnectivity antecedent.",
+      "nonvacuity": "Every vertex of the four-cycle has degree two, so the regularity antecedent admits a graph with i = 0 and k = 2.",
+      "quantifiers": "For each graph there exists a degree d that is common to every vertex. The degree can vary across graphs.",
+      "scope_and_credit": "The regularity restriction is the one in the § IV.B question, with the same degree required within each graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Conventions for biconnectivity on fewer than three vertices affect no index pair because the matching number is below two.",
+      "clause": "biconnectivity",
+      "conclusion": "The sign of the matching difference is asserted for graphs meeting this connectivity predicate and regularity.",
+      "definitions": "Inducing G on the complement of the vertex singleton deletes exactly that vertex and its incident edges.",
+      "dependencies": "Mathlib supplies graph connectedness and induced graphs on vertex subsets.",
+      "hypotheses": "The Lean antecedent combines connectedness of the original graph with vertex-deletion connectedness.",
+      "nonvacuity": "Deleting any vertex from the four-cycle leaves a path on three vertices, so this condition has admissible instances.",
+      "quantifiers": "The statement ranges over each graph and requires connectivity after the deletion of each of its vertices.",
+      "scope_and_credit": "This is vertex biconnectivity as spelled out in the manuscript and used by the fixed formalization of § IV.B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty edge set gives a unique size-zero matching. Sizes larger than the matching number have count zero.",
+      "clause": "matching-count",
+      "conclusion": "The resulting natural cardinality is the matching count that is multiplied by the factorial in the log function.",
+      "definitions": "A matching is a finite set of non-loop, unordered edges with pairwise disjoint endpoint sets, all belonging to G.",
+      "dependencies": "Finset, Sym2, endpoint disjointness, edgeSet and Nat.card express the same unordered finite count.",
+      "hypotheses": "The ambient graph is finite and simple, and the edge-membership condition restricts the matching to this graph.",
+      "nonvacuity": "A maximum matching of size ν supplies a matching of each size from zero through ν by taking a subset.",
+      "quantifiers": "For every nonnegative size, count each distinct set of exactly that many eligible edges once.",
+      "scope_and_credit": "The graph-indexed notation N_G(i) makes explicit the dependence of the paper’s dimer-configuration count N(i).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If ν < 2 there is no admissible order and index. At i + k = ν the final matching count is positive.",
+      "clause": "matching-number",
+      "conclusion": "The index inequality i + k ≤ ν bounds the final index of every forward-difference stencil.",
+      "definitions": "A size belongs to the defining set exactly when its matching count is positive. The natural supremum is its maximum.",
+      "dependencies": "The supremum uses the same matching count as the log argument and the order on natural numbers.",
+      "hypotheses": "The empty matching gives size zero, and the finite vertex set bounds every matching size by half its cardinality.",
+      "nonvacuity": "For the four-cycle the supremum equals two, and a pair of opposite edges realizes that size.",
+      "quantifiers": "The matching number is defined for each graph as the greatest attained matching size.",
+      "scope_and_credit": "Section I defines ν by the maximum number of pairwise disjoint edges. This maximum belongs to the actual graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both i = 0 and i = ν − k are included. When ν is smaller than k there is no start for that order.",
+      "clause": "orders-and-indices",
+      "conclusion": "At each admissible start the k-th difference evaluated there is required to be nonpositive.",
+      "definitions": "For natural k the two inequalities give exactly orders two, three and four. The type of i imposes 0 ≤ i.",
+      "dependencies": "This equivalence of bounds uses natural arithmetic and the matching number of the graph under consideration.",
+      "hypotheses": "The condition i + k ≤ ν is equivalent to the paper’s joint range 2 ≤ k ≤ ν and 0 ≤ i ≤ ν − k with k ≤ 4.",
+      "nonvacuity": "The four-cycle gives an order-two instance, and the registered 28-vertex graph reaches the order-four upper endpoint.",
+      "quantifiers": "For each graph, the universally quantified natural numbers k and i range jointly over all pairs meeting the three bounds.",
+      "scope_and_credit": "Section I fixes the full index ranges, and the final paragraph of § IV.B restricts the question to k ≤ 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When i + k = ν, the last value in the stencil is taken exactly at the maximum matching size.",
+      "clause": "forward-difference",
+      "conclusion": "The iterated difference is of the real log sequence, so subtraction is in the real numbers.",
+      "definitions": "fwdDiff 1 applies the shift by one and subtracts the original value. Function iteration repeats that operation k times.",
+      "dependencies": "The unit step and its iteration are the Mathlib forward-difference API. The sequence has natural argument and real value.",
+      "hypotheses": "The index cap ensures the values at i, i + 1, up through i + k all lie in the matching range.",
+      "nonvacuity": "For k = 2 and i = 0 on the four-cycle, the stencil has all three entries N_G(0), N_G(1) and N_G(2).",
+      "quantifiers": "A fixed order k is applied to the sequence for a fixed graph, then evaluated at the universally quantified i.",
+      "scope_and_credit": "The paper names Δ as the forward difference operator. The source statement and Lean use the same forward shift direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j = 0 the factorial and empty-matching count are both one. At j = ν a maximum matching contributes to the count.",
+      "clause": "logarithm-and-inequality",
+      "conclusion": "The frozen proposition asserts the non-strict upper bound zero. A strictly positive difference refutes its universal assertion.",
+      "definitions": "The sequence is the natural logarithm of the size factorial times the matching count. Lean casts the natural product to ℝ.",
+      "dependencies": "Mathlib supplies Nat.factorial and Real.log. The product inside the logarithm uses exactly the defined matching count.",
+      "hypotheses": "For every stencil entry the factorial and the count are positive, so the logarithm has its intended positive argument.",
+      "nonvacuity": "The registered order-four witness has i = 10 and ν = 14, so its positive difference concerns the stated range.",
+      "quantifiers": "The sign comparison applies after taking the prescribed difference at every admissible order and starting index.",
+      "scope_and_credit": "This is Eq. (1). The second-order implication is attributed to Heilmann–Lieb and the fixed fourth-order refutation to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2012170cffcc57497cd0bd73c71b09ecf2f37b8947d7871ba00761ebb1ea21b3",
+  "repository": "lean4human/L4H-20261209-162156-080E-ButeraFederbushPerniciDimerVirialBounds",
+  "reviewer_operation": "site-review-fkRWJOoJ7RiqgeIKZdq0oCvn_2P5mw-yQnKcfq77RnI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight clauses account for the finite simple graph quantifier, both graph hypotheses, matching count, matching number, the complete joint index range, the forward operator, and the real logarithmic inequality in the final paragraph of § IV.B and Eq. (1) of § I. The logarithm has positive inputs at every admissible stencil location. Section III identifies the previously known second-order case.",
+  "source_digest": "4e70d2777d09fc9d3d9a9c7e9b72d549f9d7af8301f9b94a0be1d0c80ecf3a33",
+  "target_id": "proposition"
+}
