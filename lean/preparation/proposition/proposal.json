@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every finite regular biconnected simple graph $G$",
+      "id": "finite-simple-graphs",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Regularity means that all vertices have the same degree.",
+      "id": "regularity",
+      "lean_fragment": "(∃ d, G.IsRegularOfDegree d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Biconnectivity means that $G$ is connected and that deleting any single vertex and its incident edges leaves a connected graph.",
+      "id": "biconnectivity",
+      "lean_fragment": "G.Connected ∧ ∀ v, (G.induce {v}ᶜ).Connected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each nonnegative integer $i$, let $N_G(i)$ be the number of matchings with $i$ edges in $G$",
+      "id": "matching-count",
+      "lean_fragment": "Nat.card {M : dimerVirialMatching n i // ∀ e ∈ M.val, e ∈ G.edgeSet}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\nu(G)$ be the maximum size of a matching.",
+      "id": "matching-number",
+      "lean_fragment": "sSup {i | 0 < dimerVirialMatchingCount G i}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every $k\\in\\{2,3,4\\}$, and every integer $i$ with $0\\le i$ and $i+k\\le\\nu(G)$",
+      "id": "orders-and-indices",
+      "lean_fragment": "∀ k i : ℕ, 2 ≤ k → k ≤ 4 → i + k ≤ dimerVirialMatchingNumber G →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The forward difference is $(\\Delta f)(i)=f(i+1)-f(i)$, and $\\Delta^k$ is its $k$-fold iterate.",
+      "id": "forward-difference",
+      "lean_fragment": "(fwdDiff 1)^[k]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\Delta^k \\ln\\!\\bigl(i!\\,N_G(i)\\bigr)\\le 0$$",
+      "id": "logarithm-and-inequality",
+      "lean_fragment": "(fun j : ℕ => Real.log ((j.factorial * dimerVirialMatchingCount G j : ℕ) : ℝ)) i ≤ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a001c7c84edc409d03037a972d7cde564c1ce6bf",
+  "reading": {
+    "en": {
+      "contribution": "The target gives the universal statement asked in § IV.B, with the precise index range of Eq. (1). The registered counterexample settles the question at order four.",
+      "credit": "P. Butera, P. Federbush and M. Pernici posed the question in 2015. They cite the Heilmann–Lieb inequality for order two. TrureTuring records the fourth-order refutation.",
+      "motivation": "The authors relate the signs of finite forward differences of logarithmic matching counts to positivity of virial coefficients in infinite regular lattice dimer models.",
+      "statement": "For every finite regular biconnected simple graph $G$, every $k\\in\\{2,3,4\\}$, and every integer $i$ with $0\\le i$ and $i+k\\le\\nu(G)$, does the following inequality hold?\n\n$$\\Delta^k \\ln\\!\\bigl(i!\\,N_G(i)\\bigr)\\le 0$$",
+      "title": "Butera–Federbush–Pernici’s dimer bounds through order four on regular biconnected graphs"
+    },
+    "zh": {
+      "contribution": "冻结目标把第 IV.B 节的提问写成全称命题，并保留式 (1) 的完整指标范围。固定上游结果给出四阶反例，回答了该全称提问。",
+      "credit": "P. Butera、P. Federbush 和 M. Pernici 于 2015 年提出这一问题。他们用 Heilmann–Lieb 不等式推出二阶情形。四阶否证引自 TrureTuring。",
+      "motivation": "论文用有限图匹配计数的对数差分研究单体–二聚体模型，并把这些不等式与无限正则晶格的维里系数正性联系起来。",
+      "statement": "对每个有限正则双连通简单图 $G$、每个 $k\\in\\{2,3,4\\}$ 及每个满足 $0\\le i$ 且 $i+k\\le\\nu(G)$ 的整数 $i$，下式是否都成立？\n\n$$\\Delta^k \\ln\\!\\bigl(i!\\,N_G(i)\\bigr)\\le 0$$",
+      "title": "Butera、Federbush 与 Pernici 的正则双连通图四阶以内二聚体界"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-162156-080E-ButeraFederbushPerniciDimerVirialBounds",
+  "review_scope": {
+    "boundary_cases": "Start zero and end i + k = ν are included. Small matching number can make an order vacuous. The empty matching and subsets of a maximum matching keep every stencil argument positive.",
+    "correspondence": {
+      "conclusion": "For each admissible choice the k-fold forward difference of the natural log of the factorial times the current matching count is at most zero.",
+      "correspondence": "The manuscript and Target agree on the universal affirmative proposition, including the finite labeled representative, the common degree and all indices where a difference is defined.",
+      "definitions": "Matching counts enumerate finite sets of pairwise vertex-disjoint graph edges. The matching number is the greatest realized size. The difference has step one.",
+      "hypotheses": "The graph is finite, undirected, simple, regular and vertex-biconnected. The natural indices satisfy two through four for k and i + k ≤ ν(G).",
+      "reviewer": "site-review-fkRWJOoJ7RiqgeIKZdq0oCvn_2P5mw-yQnKcfq77RnI",
+      "scope": "The paper poses Eq. (1) through order four. The infinite lattice conjectures, the limiting proportions and Eq. (2) each have separate source coordinates.",
+      "source_statement": "The last paragraph of § IV.B asks whether Eq. (1) always holds through order four for regular biconnected graphs. Section I gives Eq. (1), its domains and the finite simple graph class."
+    },
+    "dependencies": "The frozen Target imports Mathlib and defines its own matching type. The separate citation proof uses the TrureTuring result at the stated full commit, with elaboration and proof validation assigned to CI.",
+    "domains": "Graphs are represented on Fin n. Orders, starts and matching counts are natural numbers. The logarithm and the signed difference are real-valued.",
+    "nonvacuity": "The four-cycle admits order two at start zero. The registered finite graph has matching number fourteen and admits order four at start ten.",
+    "preparer": "site-publication-a001c7c84edc409d03037a972d7cde564c1ce6bf",
+    "reviewer": "site-review-fkRWJOoJ7RiqgeIKZdq0oCvn_2P5mw-yQnKcfq77RnI",
+    "source_sha256": "4e70d2777d09fc9d3d9a9c7e9b72d549f9d7af8301f9b94a0be1d0c80ecf3a33",
+    "target_digest": "ebdcef77a4a0c846d16d3316c7db41d50d189a1493fccc55ee26c037bab25693"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "P. Butera",
+      "P. Federbush",
+      "M. Pernici"
+    ],
+    "locator": "arXiv:1502.06734v2, p. 12, § IV.B, final paragraph. Eq. (1) and the index ranges are on p. 2, § I.",
+    "path": "README.md",
+    "prior_credit": "The case $k=2$ follows from the Heilmann–Lieb inequality, as the authors explain in § III. The cited TrureTuring result refutes the universal claim using a $6$-regular biconnected graph on $28$ vertices with $k=4$, $i=10$ and $\\nu(G)=14$.",
+    "revision": "a001c7c84edc409d03037a972d7cde564c1ce6bf",
+    "sha256": "4e70d2777d09fc9d3d9a9c7e9b72d549f9d7af8301f9b94a0be1d0c80ecf3a33"
+  },
+  "source_digest": "4e70d2777d09fc9d3d9a9c7e9b72d549f9d7af8301f9b94a0be1d0c80ecf3a33",
+  "sources": {
+    "README.md": {
+      "sha256": "4e70d2777d09fc9d3d9a9c7e9b72d549f9d7af8301f9b94a0be1d0c80ecf3a33"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- An unordered matching of size k on Fin n is a set of k non-loop edges\nwhose vertex sets are pairwise disjoint. -/\ndef dimerVirialMatching (n k : ℕ) :=\n  { M : Finset (Sym2 (Fin n)) // M.card = k ∧\n    (∀ e ∈ M, ¬ e.IsDiag) ∧\n    (M : Set (Sym2 (Fin n))).Pairwise (fun e f => Disjoint e.toFinset f.toFinset) }\n\n/-- The number of i-edge matchings all of whose edges belong to G. -/\nnoncomputable def dimerVirialMatchingCount {n : ℕ} (G : SimpleGraph (Fin n)) (i : ℕ) : ℕ :=\n  Nat.card {M : dimerVirialMatching n i // ∀ e ∈ M.val, e ∈ G.edgeSet}\n\n/-- The maximum size of a matching of G. -/\nnoncomputable def dimerVirialMatchingNumber {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ :=\n  sSup {i | 0 < dimerVirialMatchingCount G i}\n\n/-- The graph is connected and stays connected when any vertex is deleted. -/\ndef dimerVirialBiconnected {V : Type*} (G : SimpleGraph V) : Prop :=\n  G.Connected ∧ ∀ v, (G.induce {v}ᶜ).Connected\n\n/-- Butera, Federbush and Pernici, arXiv:1502.06734v2, § IV.B, Eq. (1) for k ≤ 4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    (∃ d, G.IsRegularOfDegree d) → dimerVirialBiconnected G →\n      ∀ k i : ℕ, 2 ≤ k → k ≤ 4 → i + k ≤ dimerVirialMatchingNumber G →\n        (fwdDiff 1)^[k]\n          (fun j : ℕ => Real.log ((j.factorial * dimerVirialMatchingCount G j : ℕ) : ℝ)) i ≤ 0\n",
+    "state": "preparing",
+    "target_digest": "ebdcef77a4a0c846d16d3316c7db41d50d189a1493fccc55ee26c037bab25693"
+  },
+  "target_id": "proposition"
+}
